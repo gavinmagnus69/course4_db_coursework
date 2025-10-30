@@ -1,0 +1,13 @@
+CREATE INDEX IF NOT EXISTS idx_devices_type ON devices(type_id);
+CREATE INDEX IF NOT EXISTS idx_devices_state ON devices(state);
+CREATE INDEX IF NOT EXISTS idx_devices_last_seen ON devices(last_seen_at DESC);
+CREATE INDEX IF NOT EXISTS idx_device_configs_active ON device_configs(device_id, is_active);
+CREATE INDEX IF NOT EXISTS idx_ws_sessions_user ON ws_sessions(user_id, started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_commands_device_time ON commands(device_id, queued_at DESC);
+CREATE INDEX IF NOT EXISTS idx_commands_status ON commands(status);
+CREATE INDEX IF NOT EXISTS idx_meas_device_time ON measurements(device_id, captured_at DESC);
+CREATE INDEX IF NOT EXISTS idx_meas_type_time ON measurements(type_id, captured_at DESC);
+CREATE INDEX IF NOT EXISTS idx_meas_data_gin ON measurements USING GIN (data);
+CREATE INDEX IF NOT EXISTS idx_visuals_device ON visuals(device_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_log(ts DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_user ON audit_log(user_id, ts DESC);
